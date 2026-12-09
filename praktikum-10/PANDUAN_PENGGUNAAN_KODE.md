@@ -4,4 +4,4 @@ Ketika mengakses kode program di dalam github, pertama-tama buat Activity baru t
 
 File yang diberikan pada kode program hanya file yang berpengaruh pada kesesuaian instruksi. Jika file yang ditemukan pada Android Studio tidak disertakan di dalam link folder github ini, maka bisa gunakan isi file bawaan ketika membuat Empty Activity pada Android Studio.
 
-Pastikan semua file dibuat di dalam package yang sama (com.example.(nama package)), kecuali "src/build.gradle.kts" dan "src/main/AndroidManifest.xml". Pastikan juga semua syntax "package com.exampe.(nama package)" dan "import com.example.(nama package)" diganti sesuai dengan nama package yang dibuat masing-masing.
+Cocokkan semua path file di Activity yang baru dibuat dengan yang ada di github ini, pastikan jangan sampai tertukar (karena ada beberapa yang namanya sama tapi fungsi dan lokasi filenya berbeda). Kemudian, jangan lupa ganti nama packagenya dengan package yang digunakan pada Activity tersebut.
