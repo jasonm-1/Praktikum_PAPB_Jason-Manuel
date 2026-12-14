@@ -1,21 +1,22 @@
-package com.example.praktikum8_jasonmanuel_245150201111050.ui.screen
+package com.example.praktikum9_jasonmanuel_245150201111050.ui.screen
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-
-import com.example.praktikum8_jasonmanuel_245150201111050.ui.detail.DetailUiState
+import com.example.praktikum9_jasonmanuel_245150201111050.ui.detail.DetailUiState
 
 @Composable
 fun DetailScreen(
     uiState: DetailUiState,
-    onBack: () -> Unit
+    onBack: () -> Unit,
+    onToggleFavorite: () -> Unit
 ) {
     Column(
         modifier = Modifier
@@ -31,12 +32,13 @@ fun DetailScreen(
         when {
             uiState.isLoading -> {
                 Column(
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxWidth(),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center
                 ) {
                     CircularProgressIndicator()
-
                     Text("Memuat detail mahasiswa...")
                 }
             }
@@ -56,6 +58,19 @@ fun DetailScreen(
                 Text("ID: ${student.id}")
                 Text("Email: ${student.email}")
                 Text("University: ${student.university}")
+
+                Button(
+                    onClick = onToggleFavorite,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(
+                        text = if (uiState.isFavorite) {
+                            "Hapus dari Favorit"
+                        } else {
+                            "Simpan ke Favorit"
+                        }
+                    )
+                }
             }
 
             else -> {
@@ -63,7 +78,10 @@ fun DetailScreen(
             }
         }
 
-        Button(onClick = onBack) {
+        OutlinedButton(
+            onClick = onBack,
+            modifier = Modifier.fillMaxWidth()
+        ) {
             Text("Kembali")
         }
     }
