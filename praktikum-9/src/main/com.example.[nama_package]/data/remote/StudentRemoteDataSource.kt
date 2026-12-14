@@ -1,6 +1,6 @@
-package com.example.praktikum8_jasonmanuel_245150201111050.data.remote
+package com.example.praktikum9_jasonmanuel_245150201111050.data.remote
 
-import com.example.praktikum8_jasonmanuel_245150201111050.data.remote.dto.UserDto
+import com.example.praktikum9_jasonmanuel_245150201111050.data.remote.dto.UserDto
 
 class StudentRemoteDataSource(
     private val api: StudentApiService
