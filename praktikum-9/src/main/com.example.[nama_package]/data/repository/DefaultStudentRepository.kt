@@ -1,8 +1,8 @@
-package com.example.praktikum8_jasonmanuel_245150201111050.data.repository
+package com.example.praktikum9_jasonmanuel_245150201111050.data.repository
 
-import com.example.praktikum8_jasonmanuel_245150201111050.data.model.Student
-import com.example.praktikum8_jasonmanuel_245150201111050.data.remote.StudentRemoteDataSource
-import com.example.praktikum8_jasonmanuel_245150201111050.data.remote.dto.toStudent
+import com.example.praktikum9_jasonmanuel_245150201111050.data.model.Student
+import com.example.praktikum9_jasonmanuel_245150201111050.data.remote.StudentRemoteDataSource
+import com.example.praktikum9_jasonmanuel_245150201111050.data.remote.dto.toStudent
 
 class DefaultStudentRepository(
     private val remoteDataSource: StudentRemoteDataSource
