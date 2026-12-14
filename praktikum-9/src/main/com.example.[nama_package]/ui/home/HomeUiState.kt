@@ -1,6 +1,6 @@
-package com.example.praktikum8_jasonmanuel_245150201111050.ui.home
+package com.example.praktikum9_jasonmanuel_245150201111050.ui.home
 
-import com.example.praktikum8_jasonmanuel_245150201111050.data.model.Student
+import com.example.praktikum9_jasonmanuel_245150201111050.data.model.Student
 
 data class HomeUiState(
     val students: List<Student> = emptyList(),
