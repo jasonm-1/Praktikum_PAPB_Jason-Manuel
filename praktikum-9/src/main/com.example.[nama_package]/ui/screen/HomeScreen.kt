@@ -1,4 +1,4 @@
-package com.example.praktikum8_jasonmanuel_245150201111050.ui.screen
+package com.example.praktikum9_jasonmanuel_245150201111050.ui.screen
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -15,7 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.example.praktikum8_jasonmanuel_245150201111050.ui.home.HomeUiState
+import com.example.praktikum9_jasonmanuel_245150201111050.ui.home.HomeUiState
 
 @Composable
 fun HomeScreen(
@@ -25,6 +25,7 @@ fun HomeScreen(
     onOpenDetail: (Int) -> Unit,
     onOpenProfile: () -> Unit,
     onOpenAbout: () -> Unit,
+    onOpenFavorites: () -> Unit,
     onRetry: () -> Unit,
     onRefresh: () -> Unit
 ) {
@@ -50,7 +51,6 @@ fun HomeScreen(
             singleLine = true
         )
 
-        // Tombol Refresh
         Button(
             onClick = onRefresh,
             enabled = !uiState.isLoading,
@@ -78,7 +78,6 @@ fun HomeScreen(
                     verticalArrangement = Arrangement.Center
                 ) {
                     CircularProgressIndicator()
-
                     Text("Memuat data mahasiswa...")
                 }
             }
@@ -93,9 +92,7 @@ fun HomeScreen(
                 ) {
                     Text(text = uiState.errorMessage)
 
-                    Button(
-                        onClick = onRetry
-                    ) {
+                    Button(onClick = onRetry) {
                         Text("Coba Lagi")
                     }
                 }
@@ -159,6 +156,13 @@ fun HomeScreen(
                     }
                 }
             }
+        }
+
+        OutlinedButton(
+            onClick = onOpenFavorites,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text("Lihat Favorit")
         }
 
         OutlinedButton(
