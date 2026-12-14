@@ -1,9 +1,10 @@
-package com.example.praktikum8_jasonmanuel_245150201111050.ui.home
+package com.example.praktikum9_jasonmanuel_245150201111050.ui.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import com.example.praktikum8_jasonmanuel_245150201111050.data.repository.StudentRepository
+import com.example.praktikum9_jasonmanuel_245150201111050.data.preferences.UserPreferencesRepository
+import com.example.praktikum9_jasonmanuel_245150201111050.data.repository.StudentRepository
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.Job
@@ -13,10 +14,12 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 class HomeViewModel(
-    private val repository: StudentRepository
+    private val repository: StudentRepository,
+    private val preferencesRepository: UserPreferencesRepository
 ) : ViewModel() {
 
     // State untuk tampilan Home
@@ -31,12 +34,23 @@ class HomeViewModel(
     private var retryJob: Job? = null
 
     init {
-        observeSearch()
+        restoreSearchQuery()
     }
 
-    // Mengubah query ketika pengguna mengetik
-    fun onSearchQueryChange(query: String) {
-        _searchQuery.value = query
+    // Memulihkan query terakhir dari DataStore
+    private fun restoreSearchQuery() {
+        viewModelScope.launch {
+            val savedQuery = preferencesRepository.lastSearchQuery.first()
+
+            // Mengisi state dengan query yang tersimpan
+            _searchQuery.value = savedQuery
+
+            // Memulai pengamatan pencarian setelah query dipulihkan
+            observeSearch()
+
+            // Memulai penyimpanan perubahan query
+            observeQueryPersistence()
+        }
     }
 
     // Mengamati perubahan query menggunakan Flow
@@ -47,12 +61,31 @@ class HomeViewModel(
                 .debounce(500)
                 .distinctUntilChanged()
                 .collectLatest { query ->
+
                     // Membatalkan request Retry atau Refresh sebelumnya
                     retryJob?.cancel()
 
                     loadData(query)
                 }
         }
+    }
+
+    // Menyimpan perubahan query ke DataStore
+    @OptIn(FlowPreview::class)
+    private fun observeQueryPersistence() {
+        viewModelScope.launch {
+            _searchQuery
+                .debounce(500)
+                .distinctUntilChanged()
+                .collectLatest { value ->
+                    preferencesRepository.saveLastSearchQuery(value)
+                }
+        }
+    }
+
+    // Mengubah query ketika pengguna mengetik
+    fun onSearchQueryChange(query: String) {
+        _searchQuery.value = query
     }
 
     // Mengambil daftar mahasiswa atau melakukan pencarian
@@ -110,7 +143,8 @@ class HomeViewModel(
 
     companion object {
         fun factory(
-            repository: StudentRepository
+            repository: StudentRepository,
+            preferencesRepository: UserPreferencesRepository
         ): ViewModelProvider.Factory =
             object : ViewModelProvider.Factory {
 
@@ -119,7 +153,10 @@ class HomeViewModel(
                     modelClass: Class<T>
                 ): T {
                     if (modelClass.isAssignableFrom(HomeViewModel::class.java)) {
-                        return HomeViewModel(repository) as T
+                        return HomeViewModel(
+                            repository,
+                            preferencesRepository
+                        ) as T
                     }
 
                     throw IllegalArgumentException(
