@@ -1,4 +1,4 @@
-package com.example.praktikum9_jasonmanuel_245150201111050.navigation
+package com.example.praktikum10_jasonmanuel_245150201111050.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -12,22 +12,25 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-
-import com.example.praktikum9_jasonmanuel_245150201111050.Routes
-import com.example.praktikum9_jasonmanuel_245150201111050.data.local.DatabaseProvider
-import com.example.praktikum9_jasonmanuel_245150201111050.data.preferences.UserPreferencesRepository
-import com.example.praktikum9_jasonmanuel_245150201111050.data.remote.RetrofitClient
-import com.example.praktikum9_jasonmanuel_245150201111050.data.remote.StudentRemoteDataSource
-import com.example.praktikum9_jasonmanuel_245150201111050.data.repository.DefaultStudentRepository
-import com.example.praktikum9_jasonmanuel_245150201111050.data.repository.FavoriteRepository
-import com.example.praktikum9_jasonmanuel_245150201111050.ui.detail.DetailViewModel
-import com.example.praktikum9_jasonmanuel_245150201111050.ui.favorites.FavoritesViewModel
-import com.example.praktikum9_jasonmanuel_245150201111050.ui.home.HomeViewModel
-import com.example.praktikum9_jasonmanuel_245150201111050.ui.screen.AboutScreen
-import com.example.praktikum9_jasonmanuel_245150201111050.ui.screen.DetailScreen
-import com.example.praktikum9_jasonmanuel_245150201111050.ui.screen.FavoritesScreen
-import com.example.praktikum9_jasonmanuel_245150201111050.ui.screen.HomeScreen
-import com.example.praktikum9_jasonmanuel_245150201111050.ui.screen.ProfileScreen
+import com.google.android.gms.location.LocationServices
+import com.example.praktikum10_jasonmanuel_245150201111050.Routes
+import com.example.praktikum10_jasonmanuel_245150201111050.data.local.DatabaseProvider
+import com.example.praktikum10_jasonmanuel_245150201111050.data.location.DefaultLocationRepository
+import com.example.praktikum10_jasonmanuel_245150201111050.data.preferences.UserPreferencesRepository
+import com.example.praktikum10_jasonmanuel_245150201111050.data.remote.RetrofitClient
+import com.example.praktikum10_jasonmanuel_245150201111050.data.remote.StudentRemoteDataSource
+import com.example.praktikum10_jasonmanuel_245150201111050.data.repository.DefaultStudentRepository
+import com.example.praktikum10_jasonmanuel_245150201111050.data.repository.FavoriteRepository
+import com.example.praktikum10_jasonmanuel_245150201111050.ui.detail.DetailViewModel
+import com.example.praktikum10_jasonmanuel_245150201111050.ui.favorites.FavoritesViewModel
+import com.example.praktikum10_jasonmanuel_245150201111050.ui.home.HomeViewModel
+import com.example.praktikum10_jasonmanuel_245150201111050.ui.location.LocationScreen
+import com.example.praktikum10_jasonmanuel_245150201111050.ui.location.LocationViewModel
+import com.example.praktikum10_jasonmanuel_245150201111050.ui.screen.AboutScreen
+import com.example.praktikum10_jasonmanuel_245150201111050.ui.screen.DetailScreen
+import com.example.praktikum10_jasonmanuel_245150201111050.ui.screen.FavoritesScreen
+import com.example.praktikum10_jasonmanuel_245150201111050.ui.screen.HomeScreen
+import com.example.praktikum10_jasonmanuel_245150201111050.ui.screen.ProfileScreen
 
 @Composable
 fun NavigationLabApp() {
@@ -58,6 +61,19 @@ fun NavigationLabApp() {
     // Membuat DataStore Repository
     val preferencesRepository = remember {
         UserPreferencesRepository(context)
+    }
+
+    // Membuat Fused Location Provider Client
+    val locationClient = remember {
+        LocationServices.getFusedLocationProviderClient(context)
+    }
+
+    // Membuat Location Repository
+    val locationRepository = remember(context, locationClient) {
+        DefaultLocationRepository(
+            context = context,
+            client = locationClient
+        )
     }
 
     // Membuat NavController
@@ -101,6 +117,10 @@ fun NavigationLabApp() {
 
                 onOpenFavorites = {
                     navController.navigate(Routes.FAVORITES)
+                },
+
+                onOpenLocation = {
+                    navController.navigate(Routes.LOCATION)
                 },
 
                 onRetry = homeViewModel::retry,
@@ -190,6 +210,18 @@ fun NavigationLabApp() {
                 onBack = {
                     navController.popBackStack()
                 }
+            )
+        }
+
+        // LOCATION
+        composable(route = Routes.LOCATION) {
+
+            val locationViewModel: LocationViewModel = viewModel(
+                factory = LocationViewModel.factory(locationRepository)
+            )
+
+            LocationScreen(
+                viewModel = locationViewModel
             )
         }
     }
