@@ -1,5 +1,5 @@
 
-package com.example.praktikum9_jasonmanuel_245150201111050.data.local
+package com.example.praktikum10_jasonmanuel_245150201111050.data.local
 
 import androidx.room.Dao
 import androidx.room.Insert
