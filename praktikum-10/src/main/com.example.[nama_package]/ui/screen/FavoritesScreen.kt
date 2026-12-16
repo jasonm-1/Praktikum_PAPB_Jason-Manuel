@@ -1,4 +1,4 @@
-package com.example.praktikum9_jasonmanuel_245150201111050.ui.screen
+package com.example.praktikum10_jasonmanuel_245150201111050.ui.screen
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -18,7 +18,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.example.praktikum9_jasonmanuel_245150201111050.ui.favorites.FavoritesUiState
+import com.example.praktikum10_jasonmanuel_245150201111050.ui.favorites.FavoritesUiState
 
 @Composable
 fun FavoritesScreen(
