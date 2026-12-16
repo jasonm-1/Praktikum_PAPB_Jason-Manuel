@@ -1,4 +1,4 @@
-package com.example.praktikum9_jasonmanuel_245150201111050.ui.screen
+package com.example.praktikum10_jasonmanuel_245150201111050.ui.screen
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -15,7 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.example.praktikum9_jasonmanuel_245150201111050.ui.home.HomeUiState
+import com.example.praktikum10_jasonmanuel_245150201111050.ui.home.HomeUiState
 
 @Composable
 fun HomeScreen(
@@ -26,15 +26,18 @@ fun HomeScreen(
     onOpenProfile: () -> Unit,
     onOpenAbout: () -> Unit,
     onOpenFavorites: () -> Unit,
+    onOpenLocation: () -> Unit,
     onRetry: () -> Unit,
     onRefresh: () -> Unit
 ) {
+
     Column(
         modifier = Modifier
             .fillMaxSize()
             .padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
+
         Text(
             text = "Home",
             style = MaterialTheme.typography.headlineMedium
@@ -46,8 +49,12 @@ fun HomeScreen(
             value = searchQuery,
             onValueChange = onSearchQueryChange,
             modifier = Modifier.fillMaxWidth(),
-            label = { Text("Nama pengguna") },
-            placeholder = { Text("Masukkan nama...") },
+            label = {
+                Text("Nama pengguna")
+            },
+            placeholder = {
+                Text("Masukkan nama...")
+            },
             singleLine = true
         )
 
@@ -69,6 +76,7 @@ fun HomeScreen(
         )
 
         when {
+
             uiState.isLoading -> {
                 Column(
                     modifier = Modifier
@@ -123,10 +131,12 @@ fun HomeScreen(
                         .weight(1f),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
+
                     items(
                         items = uiState.students,
                         key = { student -> student.id }
                     ) { student ->
+
                         Card(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -134,12 +144,14 @@ fun HomeScreen(
                                     onOpenDetail(student.id)
                                 }
                         ) {
+
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .padding(16.dp),
                                 horizontalArrangement = Arrangement.spacedBy(12.dp)
                             ) {
+
                                 Column {
                                     Text(
                                         text = "ID: ${student.id}",
@@ -158,6 +170,7 @@ fun HomeScreen(
             }
         }
 
+        // Tombol menuju Favorites
         OutlinedButton(
             onClick = onOpenFavorites,
             modifier = Modifier.fillMaxWidth()
@@ -165,6 +178,7 @@ fun HomeScreen(
             Text("Lihat Favorit")
         }
 
+        // Tombol menuju Profile
         OutlinedButton(
             onClick = onOpenProfile,
             modifier = Modifier.fillMaxWidth()
@@ -172,11 +186,20 @@ fun HomeScreen(
             Text("Buka Profile")
         }
 
+        // Tombol menuju About
         Button(
             onClick = onOpenAbout,
             modifier = Modifier.fillMaxWidth()
         ) {
             Text("Buka About")
+        }
+
+        // Tombol menuju Location
+        Button(
+            onClick = onOpenLocation,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text("Buka Lokasi")
         }
     }
 }
