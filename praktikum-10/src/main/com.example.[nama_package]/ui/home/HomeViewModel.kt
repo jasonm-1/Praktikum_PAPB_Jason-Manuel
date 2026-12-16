@@ -1,10 +1,10 @@
-package com.example.praktikum9_jasonmanuel_245150201111050.ui.home
+package com.example.praktikum10_jasonmanuel_245150201111050.ui.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import com.example.praktikum9_jasonmanuel_245150201111050.data.preferences.UserPreferencesRepository
-import com.example.praktikum9_jasonmanuel_245150201111050.data.repository.StudentRepository
+import com.example.praktikum10_jasonmanuel_245150201111050.data.preferences.UserPreferencesRepository
+import com.example.praktikum10_jasonmanuel_245150201111050.data.repository.StudentRepository
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.Job
