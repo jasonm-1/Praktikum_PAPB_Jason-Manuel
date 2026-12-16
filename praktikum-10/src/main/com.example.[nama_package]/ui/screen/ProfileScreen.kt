@@ -1,4 +1,4 @@
-package com.example.praktikum9_jasonmanuel_245150201111050.ui.screen
+package com.example.praktikum10_jasonmanuel_245150201111050.ui.screen
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
